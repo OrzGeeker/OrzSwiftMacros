@@ -2,12 +2,8 @@ source 'https://rubygems.org'
 #source 'https://gems.ruby-china.com'
 #source 'https://mirrors.tuna.tsinghua.edu.cn/rubygems/'
 
-if ENV['DEV']
-  puts 'Development Mode'
-  gem 'cocoapods', :path => '../cocoapods'
-  gem 'cocoapods-spm', :path => '../cocoapods-spm'
-  gem 'debug'
-else
-  gem 'cocoapods'
-  gem 'cocoapods-spm'
-end
+gem 'cocoapods', '~> 1.17'
+# CocoaPods 1.17.0 pins activesupport < 8; use the upstream fix (merged, unreleased)
+gem 'cocoapods-core', git: 'https://github.com/CocoaPods/Core.git', ref: '192be1ad00bc6b5744183bbea4cd4d71e87a8c5b'
+gem 'cocoapods-spm'
+gem 'debug'
